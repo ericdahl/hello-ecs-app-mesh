@@ -42,7 +42,7 @@ resource "aws_launch_template" "default" {
     name = aws_iam_instance_profile.ec2.name
   }
 
-  image_id      = data.aws_ssm_parameter.ecs_amazon_linux_2.value
+  image_id      = data.aws_ssm_parameter.ecs_amazon_linux_2023.value
   instance_type = "t3a.medium" # supports 3 ENIs
   key_name      = aws_key_pair.default.key_name
 
@@ -60,8 +60,8 @@ EOF
 
 }
 
-data "aws_ssm_parameter" "ecs_amazon_linux_2" {
-  name = "/aws/service/ecs/optimized-ami/amazon-linux-2/recommended/image_id"
+data "aws_ssm_parameter" "ecs_amazon_linux_2023" {
+  name = "/aws/service/ecs/optimized-ami/amazon-linux-2023/recommended/image_id"
 }
 
 resource "aws_security_group" "ec2" {
